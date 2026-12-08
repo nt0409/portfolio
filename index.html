@@ -16,9 +16,8 @@ PICTURE: the photos in the log are the only pictures; everything else is text.
 COLOUR and TYPE: pure black and white, one grey for secondary text. IBM Plex Mono at one size.
 LAYOUT: one narrow left-aligned column, dates hang in a fixed left gutter.
 */
-:root{--bg:#fff;--ink:#000;--mute:#6b6b6b;--line:#d9d9d9;color-scheme:light}
-:root[data-theme=dark]{--bg:#000;--ink:#fff;--mute:#8f8f8f;--line:#2e2e2e;color-scheme:dark}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--ink:#fff;--mute:#8f8f8f;--line:#2e2e2e;color-scheme:dark}}
+:root{--bg:#000;--ink:#fff;--mute:#8f8f8f;--line:#2e2e2e;color-scheme:dark}
+:root[data-theme=light]{--bg:#fff;--ink:#000;--mute:#6b6b6b;--line:#d9d9d9;color-scheme:light}
 
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
@@ -79,7 +78,7 @@ footer{color:var(--mute)}
 
 <header>
   <h1>narayan thakur</h1>
-  <button id="theme" type="button" aria-label="Toggle light and dark">[dark]</button>
+  <button id="theme" type="button" aria-label="Toggle light and dark">[light]</button>
 </header>
 
 <p style="margin-top:12px">started my first company at 19. scaled <a href="https://monade.ai">monade.ai</a> to $100k+ arr with voice ai. now building <a href="#now">openmatterlabs</a>.</p>
@@ -181,11 +180,10 @@ footer{color:var(--mute)}
 <script>
 {
   const root = document.documentElement, btn = document.getElementById('theme');
-  const mq = matchMedia('(prefers-color-scheme: dark)');
   let saved = null;
   try { saved = localStorage.getItem('theme'); } catch (e) {}
   if (saved === 'dark' || saved === 'light') root.dataset.theme = saved;
-  const current = () => root.dataset.theme || (mq.matches ? 'dark' : 'light');
+  const current = () => root.dataset.theme === 'light' ? 'light' : 'dark';
   const label = () => { btn.textContent = current() === 'dark' ? '[light]' : '[dark]'; };
   btn.addEventListener('click', () => {
     const next = current() === 'dark' ? 'light' : 'dark';
@@ -194,7 +192,6 @@ footer{color:var(--mute)}
     label();
   });
   new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-  mq.addEventListener('change', label);
   label();
 }
 </script>
