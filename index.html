@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Narayan Thakur</title>
+<meta name="claude:search" content="A minimal plain-text personal portfolio page in black and white with a light and dark toggle. It covers a founder's current company, a previous voice AI startup, funding and a dated timeline with photos and links to posts, set in a monospace font like a hand-written HTML file. Similar to minimalist developer homepages and plain-text personal sites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: plain, honest, like a README someone actually maintains.
+IDEA: a hand-typed text file served as a web page.
+PICTURE: the photos in the log are the only pictures; everything else is text.
+COLOUR and TYPE: pure black and white, one grey for secondary text. IBM Plex Mono at one size.
+LAYOUT: one narrow left-aligned column, dates hang in a fixed left gutter.
+*/
+:root{--bg:#fff;--ink:#000;--mute:#6b6b6b;--line:#d9d9d9;color-scheme:light}
+:root[data-theme=dark]{--bg:#000;--ink:#fff;--mute:#8f8f8f;--line:#2e2e2e;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--ink:#fff;--mute:#8f8f8f;--line:#2e2e2e;color-scheme:dark}}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:14px/1.7 "IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  -webkit-font-smoothing:antialiased}
+main{max-width:640px;margin:0 auto;padding:56px 20px 80px}
+
+a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:1px dashed var(--ink);outline-offset:3px}
+
+h1,h2{font-size:14px;font-weight:600;margin:0}
+h2{margin:48px 0 12px}
+h2::before{content:"## ";color:var(--mute);font-weight:400}
+p{margin:0 0 12px}
+ul{margin:0;padding:0;list-style:none}
+li{margin:0 0 4px}
+li.dash::before{content:"- ";color:var(--mute)}
+.mute{color:var(--mute)}
+.todo{color:var(--mute);font-style:italic}
+
+header{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+#theme{font:inherit;color:var(--mute);background:none;border:0;padding:10px 0;margin:-10px 0;cursor:pointer}
+#theme:hover{color:var(--ink)}
+nav{margin:20px 0 0;color:var(--mute)}
+nav a{color:var(--mute);margin-right:14px;display:inline-block}
+nav a:hover{color:var(--ink)}
+
+/* rows with a hanging date column */
+.row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;margin:0 0 18px}
+.row .when{color:var(--mute);white-space:nowrap}
+.row .what b{font-weight:600}
+.row .what p{margin:0 0 4px}
+.links{color:var(--mute)}
+.links a{margin-right:12px}
+q{color:var(--mute);font-style:italic;quotes:"\201C" "\201D"}
+
+/* log / timeline */
+.log .row{margin-bottom:32px}
+figure{margin:10px 0 0}
+figure img{display:block;width:100%;max-width:340px;height:auto;border:1px solid var(--line)}
+figure img.small{max-width:200px}
+figcaption{color:var(--mute);margin-top:6px}
+
+hr{border:0;border-top:1px solid var(--line);margin:56px 0 16px}
+footer{color:var(--mute)}
+
+@media (max-width:520px){
+  main{padding-top:32px}
+  .row{grid-template-columns:minmax(0,1fr);gap:0}
+  .row .when{font-size:13px}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>narayan thakur</h1>
+  <button id="theme" type="button" aria-label="Toggle light and dark">[dark]</button>
+</header>
+
+<p style="margin-top:12px">started my first company at 19. scaled <a href="https://monade.ai">monade.ai</a> to $100k+ arr with voice ai. now building <a href="#now">openmatterlabs</a>.</p>
+
+<nav>
+  <a href="#now">now</a><a href="#startups">startups</a><a href="#log">log</a><a href="#contact">contact</a>
+</nav>
+
+<h2 id="now">now</h2>
+<p><b>openmatterlabs</b> — reproduces real robot failures in simulation, so teams can find the cause and test the fix before touching the robot.</p>
+
+<h2 id="startups">startups</h2>
+<div class="row">
+  <div class="when">2026 — now</div>
+  <div class="what"><b>openmatterlabs</b> <span class="mute">· founder</span>
+    <p>reproduces real robot failures in simulation, so teams can find the cause and test the fix before touching the robot.</p></div>
+</div>
+<div class="row">
+  <div class="when">2025 — sep 2026</div>
+  <div class="what"><b>monade.ai</b> <span class="mute">· co-founder</span>
+    <p>voice ai agents that qualify leads and take cold edtech leads to signed students on autopilot.</p>
+    <p>scaled to $100k+ arr, onboarding some of the largest real estate and edtech clients in india.</p>
+    <p>raised $150k from marl accelerator and rightside capital management.</p></div>
+</div>
+
+<h2 id="log">log</h2>
+<div class="log">
+
+  <div class="row">
+    <div class="when">2026</div>
+    <div class="what"><p>started openmatterlabs.</p></div>
+  </div>
+
+  <div class="row">
+    <div class="when">sep 2026</div>
+    <div class="what"><p>wrapped up at monade.</p></div>
+  </div>
+
+  <div class="row">
+    <div class="when">jul — aug 2026</div>
+    <div class="what">
+      <p>called out twice among the standout applicants to hack47, delhi's first hacker house. monade was at ₹7L mrr.</p>
+      <p><q>one bad month from shutting down before he found pmf</q></p>
+      <p class="links"><a href="https://x.com/rishhul/status/2089711790737559927">post on x</a><a href="https://www.linkedin.com/posts/gandharv-bhoite_hack47-applicants-keep-getting-crazier-round-share-7480656866360877056-RT_x/">post on linkedin</a></p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="when">jul 2026</div>
+    <div class="what">
+      <p>raised $150k for monade from marl accelerator and rightside capital management.</p>
+      <p class="links"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7514536246744920064/">post on linkedin</a></p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="when">aug 2025</div>
+    <div class="what">
+      <p>selected as one of the top 25 ai builders across india for altspace's launchpad. 9 weeks onsite in dharamshala, youngest in the cohort. demoed monade and got interest from several vcs.</p>
+      <figure>
+        <img src="images/altspace.jpg" alt="Narayan presenting monade.ai at AltSpace in Dharamshala" width="900" height="1200" loading="lazy">
+        <figcaption>presenting monade at altspace. <a href="https://x.com/at_altspace/status/1958754958951563626">post on x</a></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="when">2025</div>
+    <div class="what"><p>started monade.ai. first company.</p></div>
+  </div>
+
+  <div class="row">
+    <div class="when">2023</div>
+    <div class="what"><p>cleared jee mains, 97 percentile.</p></div>
+  </div>
+
+  <div class="row">
+    <div class="when">early life</div>
+    <div class="what">
+      <p>played a lot of sports.</p>
+      <figure>
+        <img class="small" src="images/early.jpg" alt="Narayan as a kid in a green sports jersey" width="220" height="402" loading="lazy">
+      </figure>
+    </div>
+  </div>
+
+</div>
+
+<h2 id="contact">contact</h2>
+<ul>
+  <li class="dash"><a href="https://x.com/thakurnarayan49">x / @thakurnarayan49</a></li>
+  <li class="dash"><a href="https://www.linkedin.com/in/narayan-thakur-b63b55281/">linkedin</a></li>
+</ul>
+
+<hr>
+<footer>last updated dec 2026.</footer>
+
+</main>
+<script>
+{
+  const root = document.documentElement, btn = document.getElementById('theme');
+  const mq = matchMedia('(prefers-color-scheme: dark)');
+  let saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  if (saved === 'dark' || saved === 'light') root.dataset.theme = saved;
+  const current = () => root.dataset.theme || (mq.matches ? 'dark' : 'light');
+  const label = () => { btn.textContent = current() === 'dark' ? '[light]' : '[dark]'; };
+  btn.addEventListener('click', () => {
+    const next = current() === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    label();
+  });
+  new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  mq.addEventListener('change', label);
+  label();
+}
+</script>
+</body>
+</html>
